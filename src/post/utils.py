@@ -1,4 +1,3 @@
-from fastapi import HTTPException
 from ..processor_image import delete_image
 from ..error import SQLAlchemyDataCreationError
 from sqlalchemy.orm import Session
@@ -6,7 +5,6 @@ from sqlalchemy import delete
 from ..db.models import Comments, Dislikes, Likes, Posts, HashTags, post_hashtag, Users
 from . import schemas
 from ..error import ItemNotFoundException, OperationNotAllowedException
-from ..settings.config import config
 import re
 
 

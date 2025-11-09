@@ -1,17 +1,19 @@
-from sqlalchemy import Column, Integer, Table, Text, ForeignKey
+from sqlalchemy import Column, Integer, Table, Text, ForeignKey, String
 from sqlalchemy.orm import mapped_column, Mapped, Relationship
 from datetime import datetime, timezone, date
 from .database import Base
 from ..settings.config import config
+import uuid
 
 date_now = datetime.now(timezone.utc)
 
 
 class ImageMapper(Base):
     __tablename__ = "image_mapper"
-    image_id: Mapped[str] = mapped_column(primary_key=True)
-    image_name: Mapped[str] = mapped_column(nullable=False)
-    image_url: Mapped[str] = mapped_column(nullable=False)
+
+    image_id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    image_name = Column(String, nullable=False)
+    image_url = Column(String, nullable=False)
 
 
 class EmailToken(Base):

@@ -17,9 +17,11 @@ class Settings(BaseSettings):
     MAIL_SERVER: str = os.getenv("MAIL_SERVER")
     MAIL_FROM_NAME: str = os.getenv("MAIL_FROM_NAME")
     HOST_SERVER: str = os.getenv("HOST_SERVER")
-    MEGA_PASSWORD: str = os.getenv("MEGA_PASSWORD")
-    PROFLE_IMAGE_FOLDER: str = os.getenv("PROFLE_IMAGE_FOLDER")
+    PROFILE_IMAGE_FOLDER: str = os.getenv("PROFILE_IMAGE_FOLDER")
     POST_IMAGE_FOLDER: str = os.getenv("POST_IMAGE_FOLDER")
+    POST_IMAGE_FOLDER: str = os.getenv("POST_IMAGE_FOLDER")
+    PROFLE_IMAGE_FOLDER: str = os.getenv("PROFILE_IMAGE_FOLDER")
+    
 
 
 config = Settings()

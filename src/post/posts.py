@@ -168,7 +168,7 @@ def remove_like_from_post(
     session: Session = Depends(get_session),
 ):
     post = utils.remove_like(post_id, current_user.user_id, session)
-    return {"message": f"unliked successful", "post": post}
+    return {"message": "unliked successful", "post": post}
 
 
 @post_router.post(
@@ -180,7 +180,7 @@ def dislike_post(
     session: Session = Depends(get_session),
 ):
     post = utils.dislike_post(post_id, current_user.user_id, session)
-    return {"message": f"undisliked successful", "post": post}
+    return {"message": "undislike successful", "post": post}
 
 
 @post_router.delete(
@@ -195,8 +195,3 @@ def remove_dislike_from_post(
     return post
 
 
-# @post_router.get("/association_table")
-# def get(session: Session = Depends(get_session)):
-#     all = session.query(models.post_hashtag)
-#     entries = [{"post_id": row[0], "hashtag_id": row[1]} for row in all]
-#     return entries

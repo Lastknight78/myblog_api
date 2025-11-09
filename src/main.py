@@ -1,9 +1,11 @@
 from fastapi import FastAPI, status
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from .db.database import Base, engine
 from .authentication.auth import auth_router
 from .post.posts import post_router
 from .error import add_error_handlers
+import os
 
 description = """
 **MyBlog** is a role-based blogging platform with user and admin roles. It allows users to create, manage, and interact with blog posts while providing administrators the ability to manage users and content. The project uses **PostgreSQL** as the database (via **neon.tech**), **Mega.nz** for cloud storage, and is deployed on **Render**.
@@ -44,3 +46,8 @@ def not_authenticated_error(request, exc):
 @app.get("/")
 async def home():
     return {"message": "Hello! Welcome."}
+
+if not os.path.exists("static"):
+    os.makedirs("static")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
